@@ -91,11 +91,9 @@ impl CarcinusCpu {
     }
     
     fn eval(&self) -> EvalOut {
-        // --- IF: Prepara requisição de instrução e consulta preditor ---
         let icache_req = MemReq::Read { addr: self.current.pc, size: MemSize::Word };
         let predicted_pc = self.predictor.predict(self.current.pc);
-
-        // --- ID: Decodificação, leitura de registradores e detecção de Load-Use ---
+        
         let mut load_use_hazard = false;
         let next_id_ex = self.current.if_id.as_ref().map(|if_id| {
             let inst = decode(if_id.raw_inst);
@@ -255,7 +253,6 @@ impl CarcinusCpu {
         let dcache_resp = eval.dcache_req.as_ref().map(|req| self.dcache.probe(req));
         let dcache_miss = matches!(dcache_resp, Some(MemResp::Miss));
 
-        // PRIORIDADE 1: D-Cache Miss congela o pipeline inteiro
         if dcache_miss {
             events.dcache_stall = true;
             return CommitPlan {

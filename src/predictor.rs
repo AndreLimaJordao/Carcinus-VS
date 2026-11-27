@@ -27,7 +27,7 @@ impl BranchPredictor {
     fn index(&self, pc: u32) -> usize {
         ((pc >> 2) as usize) & self.mask
     }
-    
+
     pub fn predict(&self, pc: u32) -> u32 {
         let idx = self.index(pc);
         if let Some(entry) = self.btb[idx] {
@@ -37,7 +37,7 @@ impl BranchPredictor {
         }
         pc.wrapping_add(4)
     }
-    
+
     pub fn update(&mut self, pc: u32, target: u32, taken: bool, mispredicted: bool) {
         let idx = self.index(pc);
         self.resolved += 1;

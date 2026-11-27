@@ -181,7 +181,6 @@ impl<F: Fn() -> CarcinusCpu> App<F> {
             KeyCode::Char('g') => match self.tab {
                 InspectorTab::Disasm => self.disasm_follow_pc = true,
                 InspectorTab::Ram => {
-                    // Alterna rapidamente entre região de código (0x0000) e dados (0x0100)
                     self.ram_scroll = if self.ram_scroll == 0 { 0x0100 / 16 } else { 0 };
                 }
                 _ => {}
@@ -702,8 +701,7 @@ impl<F: Fn() -> CarcinusCpu> App<F> {
         let visible_rows = area.height.saturating_sub(4).max(1) as usize;
         let max_scroll = total_rows.saturating_sub(visible_rows);
         let offset = self.ram_scroll.min(max_scroll);
-
-        // Identifica blocos sujos na D-Cache que ainda não foram gravados na RAM
+        
         let (_, _, line_size) = self.cpu.dcache.geometry();
         let dirty_blocks: Vec<u32> = self
             .cpu

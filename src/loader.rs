@@ -49,7 +49,7 @@ fn load_raw_bin(bytes: &[u8], path: &Path, base_addr: u32, min_ram_size: usize) 
 
     let mut ram = Ram::new_at(base_addr, ram_size);
     ram.load_bytes(base_addr, bytes);
-    
+
     let trampoline = base_addr.wrapping_add((ram_size - 4) as u32);
     let sp = base_addr.wrapping_add((ram_size - 16) as u32);
     ram.write_word(trampoline, asm::ebreak());
@@ -117,7 +117,7 @@ fn load_elf(bytes: &[u8], path: &Path, min_ram_size: usize) -> Result<LoadedProg
     if segments.is_empty() {
         return Err("Nenhum segmento PT_LOAD encontrado no ELF".into());
     }
-    
+
     let min_vaddr = segments.iter().map(|s| s.vaddr).min().unwrap() & !0xF;
     let max_end = segments
         .iter()
@@ -126,7 +126,7 @@ fn load_elf(bytes: &[u8], path: &Path, min_ram_size: usize) -> Result<LoadedProg
         .unwrap();
 
     let span = max_end.wrapping_sub(min_vaddr) as usize;
-    let stack_headroom = 8192; // 8 KiB de pilha + trampoline
+    let stack_headroom = 8192;
     let ram_size = (span + stack_headroom).max(min_ram_size).next_multiple_of(16);
 
     let mut ram = Ram::new_at(min_vaddr, ram_size);

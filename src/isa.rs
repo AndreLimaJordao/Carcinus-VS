@@ -206,7 +206,7 @@ pub fn decode(raw: u32) -> DecodedInst {
             };
             DecodedInst { op, rd, rs1, rs2, imm: 0 }
         }
-        0b000_1111 => DecodedInst::nop(), // FENCE
+        0b000_1111 => DecodedInst::nop(),
         0b111_0011 => match raw {
             0x0000_0073 => DecodedInst { op: Op::Ecall, rd: 0, rs1: 0, rs2: 0, imm: 0 },
             0x0010_0073 => DecodedInst { op: Op::Ebreak, rd: 0, rs1: 0, rs2: 0, imm: 0 },

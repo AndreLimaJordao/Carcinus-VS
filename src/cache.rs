@@ -99,7 +99,7 @@ impl Cache {
             offset_bits: line_size.trailing_zeros(),
             index_bits: num_sets.trailing_zeros(),
             miss_penalty: penalty,
-            writeback_penalty: penalty, // Padrão: custo extra de gravar a linha suja na RAM
+            writeback_penalty: penalty,
             access_seq: 0,
             pending: None,
             just_filled: None,
@@ -200,7 +200,6 @@ impl Cache {
                     let line = &mut self.sets[set_index][way];
                     line.last_used = seq;
 
-                    // Write-Back: grava apenas na cache e marca a linha como suja
                     if let MemReq::Write { data, size, .. } = req {
                         match size {
                             MemSize::Byte => line.data[offset] = data as u8,
@@ -257,7 +256,6 @@ impl Cache {
     fn fill_line(&mut self, tag: u32, set_index: usize, block_addr: u32, ram: &mut Ram) {
         let way = self.choose_victim(set_index);
 
-        // Se a linha vítima estiver suja, devolve o bloco inteiro para a RAM antes de sobrescrever
         if self.sets[set_index][way].valid && self.sets[set_index][way].dirty {
             let victim_block = Self::reconstruct_block_addr(
                 self.sets[set_index][way].tag,

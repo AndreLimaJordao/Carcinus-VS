@@ -9,7 +9,9 @@
 **Carcinus-VS** is an experimental RISC-V CPU microarchitecture simulator written in Rust.
 Carcinus-VS is designed to model and visualize the behavior of a pipelined CPU, including instruction and data caches, branch prediction, hazards and memory stalls. It serves as a sandbox playground for experimenting with CPU microarchitectures and seeing what actually happens between one instruction and the next.
 
-Unlike [Caitsidhe-VS](https://github.com/AndreLimaJordao/Caitsidhe-VS), which is primarily a peripheral-centric System-on-Chip simulator, Carcinus-VS puts the CPU itself under the microscope.
+![Carcinus-VS running in the terminal](docs/media/carcinus-demo.gif)
+
+Unlike [Caitsidhe-VS](https://github.com/AndreLimaJordao/Caitsidhe-VS), which is primarily a peripheral-centric System-on-Chip simulator, Carcinus-VS puts the CPU itself under the microscope (and in portuguese, english version soon...)
 
 Current status: The initial five-stage RV32I pipeline has separate I/D caches, a dynamic branch predictor, an ELF32 and raw binary loader, a command-line cycle tracer and an interactive terminal interface. The simulator is still in early development, and ISA correctness and timing need further verification.
 
@@ -41,7 +43,7 @@ graph TD
     DC <-->|Line fill / Write-back| RAM
 ```
 
-The CPU uses three phases: `eval()` computes the next pipeline states and memory requests using the current state, `precommit()` resolves cache responses, stalls and control redirects, and `commit()` advances the pipeline, applies register writes and updates the caches and branch predictor.
+The CPU uses three phases. `eval()` computes the next pipeline states and memory requests using the current state, `precommit()` resolves cache responses, stalls and control redirects, and `commit()` advances the pipeline, applies register writes and updates the caches and branch predictor.
 
 Forwarding is implemented from EX/MEM (except loads) and MEM/WB, with a writeback bypass during decode. A load-use dependency holds IF/ID and injects a bubble into EX. An I-Cache miss stalls instruction fetch while older instructions can continue through the pipeline. A D-Cache miss freezes the whole pipeline.
 
@@ -269,3 +271,4 @@ Carcinus-VS is not meant to replace Caitsidhe-VS. Sometimes I want to see what h
 <div style='text-align: center'>
   Built with ❤️ and 🦀 by André L. Jordão!
 </div>
+

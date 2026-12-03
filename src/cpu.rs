@@ -93,7 +93,7 @@ impl CarcinusCpu {
     fn eval(&self) -> EvalOut {
         let icache_req = MemReq::Read { addr: self.current.pc, size: MemSize::Word };
         let predicted_pc = self.predictor.predict(self.current.pc);
-        
+
         let mut load_use_hazard = false;
         let next_id_ex = self.current.if_id.as_ref().map(|if_id| {
             let inst = decode(if_id.raw_inst);
